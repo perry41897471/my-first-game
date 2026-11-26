@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>孕前健檢大挑戰</title>
+  <meta name="description" content="透過限時問答，認識葉酸補充、傳染病篩檢、遺傳諮詢、疫苗接種等備孕關鍵知識！" />
+
+  <!-- Facebook Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="孕前健檢大挑戰 🍀" />
+  <meta property="og:description" content="你對孕前健檢了解多少？快來挑戰這款限時問答遊戲，測試你的備孕知識！" />
+  <meta property="og:image" content="https://via.placeholder.com/1200x630/6C3FC5/ffffff?text=%E5%AD%95%E5%89%8D%E5%81%A5%E6%AA%A2%E5%A4%A7%E6%8C%91%E6%88%B0" />
+  <meta property="og:url" content="" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========== CSS RESET & TOKENS ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --clr-bg:        #0d0a1e;
+      --clr-surface:   #1a1535;
+      --clr-card:      #221d42;
+      --clr-border:    #3a3268;
+      --clr-primary:   #a855f7;
+      --clr-primary2:  #7c3aed;
+      --clr-accent:    #f472b6;
+      --clr-teal:      #2dd4bf;
+      --clr-gold:      #fbbf24;
+      --clr-green:     #34d399;
+      --clr-red:       #f87171;
+      --clr-text:      #f1e8ff;
+      --clr-muted:     #9d8bbf;
+      --radius-sm:     8px;
+      --radius-md:     16px;
+      --radius-lg:     24px;
+      --radius-xl:     32px;
+      --shadow-glow:   0 0 40px rgba(168,85,247,0.35);
+      --shadow-card:   0 8px 32px rgba(0,0,0,0.5);
+      --transition:    0.25s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+      background: var(--clr-bg);
+      color: var(--clr-text);
+      overflow: hidden;
+    }
+
+    /* ========== BACKGROUND PARTICLES ========== */
+    #bg-canvas {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    }
+
+    /* ========== SCREENS WRAPPER ========== */
+    #app {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .screen {
+      display: none;
+      width: 100%; max-width: 680px;
+      padding: 20px;
+      animation: fadeIn 0.4s ease;
+    }
+    .screen.active { display: flex; flex-direction: column; align-items: center; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========== GLASSMORPHISM CARD ========== */
+    .glass-card {
+      background: rgba(34,29,66,0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card), var(--shadow-glow);
+      padding: 36px 40px;
+      width: 100%;
+    }
+
+    /* ========== BUTTONS ========== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 32px;
+      border: none; border-radius: 50px; cursor: pointer;
+      font-family: inherit; font-size: 1rem; font-weight: 700;
+      letter-spacing: 0.03em;
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+      user-select: none;
+    }
+    .btn:hover  { transform: translateY(-2px); filter: brightness(1.1); }
+    .btn:active { transform: translateY(0px); filter: brightness(0.95); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--clr-primary), var(--clr-primary2));
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(168,85,247,0.5);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--clr-border);
+      color: var(--clr-text);
+    }
+    .btn-green {
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(52,211,153,0.4);
+    }
+    .btn-fb {
+      background: linear-gradient(135deg, #1877f2, #0a5dc7);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(24,119,242,0.5);
+    }
+    .btn-sm { padding: 10px 20px; font-size: 0.875rem; }
+    .btn-icon { width: 44px; height: 44px; padding: 0; border-radius: 50%; }
+
+    /* ========== TITLE SCREEN ========== */
+    .title-logo {
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 900;
+      text-align: center;
+      background: linear-gradient(135deg, #fff 0%, var(--clr-primary) 50%, var(--clr-accent) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .title-emoji { font-size: 3rem; display: block; text-align: center; margin-bottom: 12px; -webkit-text-fill-color: initial; }
+    .title-subtitle {
+      text-align: center; color: var(--clr-muted); font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+    .title-tags {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      margin-bottom: 28px;
+    }
+    .tag {
+      padding: 6px 14px; border-radius: 50px;
+      font-size: 0.8rem; font-weight: 500;
+      background: rgba(168,85,247,0.15);
+      border: 1px solid rgba(168,85,247,0.3);
+      color: var(--clr-primary);
+    }
+    .title-score-box {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.3);
+      border-radius: var(--radius-md); padding: 14px 24px;
+      margin-bottom: 28px; font-size: 0.9rem;
+    }
+    .title-score-box .score-val { font-size: 1.5rem; font-weight: 900; color: var(--clr-gold); }
+    .title-hint {
+      display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+      margin-top: 16px; font-size: 0.8rem; color: var(--clr-muted);
+    }
+    .hint-chip {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--clr-border);
+      border-radius: 8px; padding: 6px 12px;
+    }
+
+    /* ========== HUD (top bar during play) ========== */
+    .hud {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; margin-bottom: 16px; gap: 12px;
+    }
+    .hud-box {
+      display: flex; flex-direction: column; align-items: center;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md); padding: 8px 16px; min-width: 72px;
+    }
+    .hud-label { font-size: 0.65rem; color: var(--clr-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+    .hud-val   { font-size: 1.2rem; font-weight: 800; color: var(--clr-text); line-height: 1.1; }
+    .hud-score .hud-val { color: var(--clr-gold); }
+    .hud-combo .hud-val { color: var(--clr-teal); }
+    .hud-q .hud-val     { color: var(--clr-primary); }
+
+    /* ========== TIMER BAR ========== */
+    .timer-wrap {
+      width: 100%; margin-bottom: 16px;
+      background: rgba(255,255,255,0.08); border-radius: 50px; height: 10px;
+      overflow: hidden; position: relative;
+    }
+    .timer-bar {
+      height: 100%; border-radius: 50px;
+      background: linear-gradient(90deg, var(--clr-teal), var(--clr-primary), var(--clr-accent));
+      transition: width 0.1s linear, background 0.5s;
+      position: relative;
+    }
+    .timer-bar::after {
+      content: '';
+      position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+      width: 12px; height: 12px; border-radius: 50%;
+      background: white; opacity: 0.9;
+      box-shadow: 0 0 8px rgba(255,255,255,0.8);
+    }
+    .timer-bar.danger { background: linear-gradient(90deg, #f87171, #ef4444); }
+    .timer-digits {
+      text-align: right; font-size: 0.8rem; color: var(--clr-muted);
+      margin-top: 4px; font-variant-numeric: tabular-nums;
+    }
+
+    /* ========== QUESTION CARD ========== */
+    .q-category {
+      display: inline-block; padding: 4px 14px; border-radius: 50px;
+      font-size: 0.75rem; font-weight: 600;
+      background: rgba(168,85,247,0.2); border: 1px solid rgba(168,85,247,0.4);
+      color: var(--clr-primary); margin-bottom: 12px;
+    }
+    .q-text {
+      font-size: clamp(1rem, 2.5vw, 1.15rem); font-weight: 700;
+      line-height: 1.65; margin-bottom: 24px; color: var(--clr-text);
+    }
+
+    /* ========== OPTIONS ========== */
+    .options-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; width: 100%;
+    }
+    @media (max-width: 480px) { .options-grid { grid-template-columns: 1fr; } }
+
+    .opt-btn {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 14px 16px; border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.05);
+      border: 2px solid var(--clr-border);
+      cursor: pointer; text-align: left;
+      font-family: inherit; font-size: 0.9rem; font-weight: 500;
+      color: var(--clr-text); line-height: 1.4;
+      transition: all var(--transition);
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--clr-primary);
+      background: rgba(168,85,247,0.15);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(168,85,247,0.25);
+    }
+    .opt-btn .opt-label {
+      min-width: 26px; height: 26px; border-radius: 6px;
+      background: rgba(168,85,247,0.2); border: 1px solid rgba(168,85,247,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 800; color: var(--clr-primary);
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      border-color: var(--clr-green); background: rgba(52,211,153,0.15);
+      animation: pulse-green 0.4s ease;
+    }
+    .opt-btn.correct .opt-label { background: var(--clr-green); border-color: var(--clr-green); color: #fff; }
+    .opt-btn.wrong {
+      border-color: var(--clr-red); background: rgba(248,113,113,0.15);
+      animation: shake 0.4s ease;
+    }
+    .opt-btn.wrong .opt-label { background: var(--clr-red); border-color: var(--clr-red); color: #fff; }
+    .opt-btn:disabled { cursor: not-allowed; opacity: 0.7; transform: none !important; }
+
+    @keyframes pulse-green {
+      0%   { box-shadow: 0 0 0 rgba(52,211,153,0.6); }
+      50%  { box-shadow: 0 0 20px rgba(52,211,153,0.6); }
+      100% { box-shadow: 0 0 0 rgba(52,211,153,0.6); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%       { transform: translateX(-6px); }
+      75%       { transform: translateX(6px); }
+    }
+
+    /* ========== PAUSE OVERLAY ========== */
+    #pause-overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(13,10,30,0.85);
+      backdrop-filter: blur(12px);
+      display: none; align-items: center; justify-content: center;
+    }
+    #pause-overlay.active { display: flex; }
+    .pause-box {
+      background: rgba(34,29,66,0.95);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-xl);
+      padding: 48px 56px; text-align: center;
+      box-shadow: var(--shadow-glow);
+      animation: fadeIn 0.3s ease;
+    }
+    .pause-icon { font-size: 4rem; display: block; margin-bottom: 16px; }
+    .pause-title { font-size: 2rem; font-weight: 900; margin-bottom: 8px; }
+    .pause-hint  { color: var(--clr-muted); font-size: 0.9rem; margin-bottom: 28px; }
+
+    /* ========== FEEDBACK SCREEN ========== */
+    .fb-result-badge {
+      display: flex; flex-direction: column; align-items: center;
+      margin-bottom: 20px;
+    }
+    .fb-icon { font-size: 4rem; display: block; margin-bottom: 8px; }
+    .fb-title { font-size: 1.5rem; font-weight: 900; }
+    .fb-score-gain {
+      font-size: 1.1rem; font-weight: 700; margin-top: 4px;
+    }
+    .fb-score-gain.plus  { color: var(--clr-gold); }
+    .fb-score-gain.zero  { color: var(--clr-red); }
+    .knowledge-box {
+      background: rgba(45,212,191,0.08);
+      border: 1px solid rgba(45,212,191,0.3);
+      border-radius: var(--radius-md);
+      padding: 16px 20px; margin: 16px 0;
+    }
+    .knowledge-label {
+      font-size: 0.75rem; font-weight: 700; color: var(--clr-teal);
+      letter-spacing: 0.08em; margin-bottom: 8px;
+    }
+    .knowledge-text {
+      font-size: 0.9rem; color: var(--clr-text); line-height: 1.6;
+    }
+    .combo-banner {
+      display: none; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(251,191,36,0.15), rgba(245,158,11,0.1));
+      border: 1px solid rgba(251,191,36,0.4);
+      border-radius: var(--radius-md); padding: 10px 16px; margin-bottom: 12px;
+      color: var(--clr-gold); font-weight: 700; font-size: 0.9rem;
+    }
+    .combo-banner.show { display: flex; }
+
+    /* ========== RESULT SCREEN ========== */
+    .result-title {
+      font-size: clamp(1.4rem, 4vw, 1.8rem); font-weight: 900; text-align: center;
+      margin-bottom: 4px;
+    }
+    .result-title span {
+      background: linear-gradient(135deg, var(--clr-gold), var(--clr-accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .title-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(168,85,247,0.2), rgba(244,114,182,0.2));
+      border: 1px solid rgba(168,85,247,0.4);
+      border-radius: 50px; padding: 8px 20px;
+      font-size: 1rem; font-weight: 700; color: var(--clr-primary);
+      margin: 12px auto; display: flex; justify-content: center;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 12px; margin: 20px 0;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md); padding: 16px;
+      text-align: center;
+    }
+    .stat-val  { font-size: 2rem; font-weight: 900; line-height: 1; }
+    .stat-label { font-size: 0.75rem; color: var(--clr-muted); margin-top: 4px; }
+    .stat-score .stat-val { color: var(--clr-gold); }
+    .stat-rate  .stat-val { color: var(--clr-green); }
+    .stat-combo .stat-val { color: var(--clr-teal); }
+    .stat-time  .stat-val { color: var(--clr-primary); }
+    .new-record {
+      display: none; align-items: center; justify-content: center; gap: 8px;
+      color: var(--clr-gold); font-weight: 700; font-size: 0.9rem; margin-bottom: 8px;
+    }
+    .new-record.show { display: flex; }
+    .result-btns {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px;
+    }
+
+    /* ========== SOUND TOGGLE ========== */
+    #sound-btn {
+      position: fixed; top: 16px; right: 16px; z-index: 50;
+    }
+
+    /* ========== SCROLLABLE SCREENS ========== */
+    .screen-scroll {
+      max-height: 100vh; overflow-y: auto;
+      scrollbar-width: thin; scrollbar-color: var(--clr-border) transparent;
+    }
+
+    /* ========== PROGRESS DOTS ========== */
+    .progress-dots {
+      display: flex; gap: 6px; justify-content: center; margin-bottom: 16px;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--clr-border); transition: background 0.3s, transform 0.3s;
+    }
+    .dot.done    { background: var(--clr-green); }
+    .dot.wrong   { background: var(--clr-red); }
+    .dot.current { background: var(--clr-primary); transform: scale(1.4); }
+
+    /* ========== SPARKLE ANIMATION ========== */
+    .sparkle {
+      position: fixed; pointer-events: none; z-index: 200;
+      animation: sparkle-fly 0.8s ease forwards;
+    }
+    @keyframes sparkle-fly {
+      0%   { opacity: 1; transform: scale(1) translate(0,0); }
+      100% { opacity: 0; transform: scale(0) translate(var(--tx), var(--ty)); }
+    }
+
+    /* ========== MOBILE FRIENDLY ========== */
+    @media (max-width: 600px) {
+      .glass-card { padding: 24px 20px; }
+      .pause-box  { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background canvas for particle animation -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- Sound Toggle (always visible) -->
+<button class="btn btn-icon btn-secondary" id="sound-btn" title="音效開關" aria-label="切換音效">🔊</button>
+
+<!-- Pause Overlay -->
+<div id="pause-overlay" role="dialog" aria-modal="true" aria-label="遊戲暫停">
+  <div class="pause-box">
+    <span class="pause-icon">⏸️</span>
+    <div class="pause-title">遊戲暫停中</div>
+    <div class="pause-hint">按下空白鍵或點擊按鈕繼續</div>
+    <button class="btn btn-primary" id="resume-btn">▶ 繼續遊戲</button>
+  </div>
+</div>
+
+<div id="app">
+
+  <!-- ======== TITLE SCREEN ======== -->
+  <div id="screen-title" class="screen active screen-scroll">
+    <div class="glass-card">
+      <span class="title-emoji">🌸</span>
+      <div class="title-logo">孕前健檢大挑戰</div>
+      <p class="title-subtitle">測試你的備孕健康知識，成為護健達人！</p>
+
+      <div class="title-tags">
+        <span class="tag">🌿 葉酸補充</span>
+        <span class="tag">💉 疫苗接種</span>
+        <span class="tag">🧬 遺傳諮詢</span>
+        <span class="tag">🦠 傳染病篩檢</span>
+        <span class="tag">🏃 生活作息</span>
+      </div>
+
+      <div id="title-score-box" class="title-score-box">
+        <span>🏆 歷史最高分</span>
+        <span class="score-val" id="best-score-display">0</span>
+        <span>分</span>
+      </div>
+
+      <button class="btn btn-primary" id="start-btn" style="width:100%;font-size:1.1rem;padding:18px;">
+        🚀 開始挑戰
+      </button>
+
+      <div class="title-hint">
+        <div class="hint-chip">🖱️ 點擊選項作答</div>
+        <div class="hint-chip">⎵ 空白鍵暫停</div>
+        <div class="hint-chip">📱 支援觸控</div>
+        <div class="hint-chip">❓ 共 10 題</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== PLAY SCREEN ======== -->
+  <div id="screen-play" class="screen screen-scroll">
+    <div style="width:100%">
+      <!-- HUD -->
+      <div class="hud">
+        <div class="hud-box hud-q">
+          <span class="hud-label">題目</span>
+          <span class="hud-val" id="hud-q">1/10</span>
+        </div>
+        <div class="hud-box hud-score">
+          <span class="hud-label">得分</span>
+          <span class="hud-val" id="hud-score">0</span>
+        </div>
+        <div class="hud-box hud-combo">
+          <span class="hud-label">連擊</span>
+          <span class="hud-val" id="hud-combo">x0</span>
+        </div>
+        <button class="btn btn-icon btn-secondary" id="pause-btn" title="暫停 (空白鍵)" aria-label="暫停遊戲">⏸</button>
+      </div>
+
+      <!-- Timer -->
+      <div class="timer-wrap" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+        <div class="timer-bar" id="timer-bar"></div>
+      </div>
+      <div class="timer-digits"><span id="timer-sec">15</span>秒</div>
+
+      <!-- Progress Dots -->
+      <div class="progress-dots" id="progress-dots"></div>
+
+      <!-- Question Card -->
+      <div class="glass-card">
+        <span class="q-category" id="q-category">分類</span>
+        <div class="q-text" id="q-text">題目載入中...</div>
+        <div class="options-grid" id="options-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== FEEDBACK SCREEN ======== -->
+  <div id="screen-feedback" class="screen screen-scroll">
+    <div class="glass-card">
+      <div class="fb-result-badge">
+        <span class="fb-icon" id="fb-icon">✅</span>
+        <div class="fb-title" id="fb-title">答對了！</div>
+        <div class="fb-score-gain" id="fb-score-gain">+120 分</div>
+      </div>
+
+      <div class="combo-banner" id="combo-banner">
+        🔥 <span id="combo-text">連續 3 題答對！</span>
+      </div>
+
+      <div class="knowledge-box">
+        <div class="knowledge-label">📚 孕前健檢小知識</div>
+        <div class="knowledge-text" id="knowledge-text">解析載入中...</div>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px;">
+        <button class="btn btn-primary" id="next-btn">下一題 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== RESULT SCREEN ======== -->
+  <div id="screen-result" class="screen screen-scroll">
+    <div class="glass-card">
+      <div class="new-record" id="new-record">🎉 新紀錄！</div>
+      <div class="result-title">挑戰<span>結算</span>！</div>
+      <div class="title-badge" id="result-badge">🏅 健檢達人</div>
+
+      <div class="stats-grid">
+        <div class="stat-card stat-score">
+          <div class="stat-val" id="res-score">0</div>
+          <div class="stat-label">🏆 總得分</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="stat-val" id="res-rate">0%</div>
+          <div class="stat-label">✅ 答對率</div>
+        </div>
+        <div class="stat-card stat-combo">
+          <div class="stat-val" id="res-combo">0</div>
+          <div class="stat-label">🔥 最高連擊</div>
+        </div>
+        <div class="stat-card stat-time">
+          <div class="stat-val" id="res-correct">0/10</div>
+          <div class="stat-label">📋 答對題數</div>
+        </div>
+      </div>
+
+      <div class="result-btns">
+        <button class="btn btn-primary" id="replay-btn">🔄 再玩一次</button>
+        <button class="btn btn-secondary" id="home-btn">🏠 回主畫面</button>
+        <button class="btn btn-fb" id="share-fb-btn">📣 分享至 Facebook</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- #app -->
+
+<script>
+// ========================================
+// 1. QUESTION BANK
+// ========================================
+const QUESTION_BANK = [
+  // === 營養與葉酸 ===
+  {
+    id: 1, category: '🌿 營養與葉酸',
+    text: '建議女性在計畫懷孕前多久開始補充葉酸？',
+    options: ['懷孕確認後立刻補充', '至少提前 1 個月', '至少提前 3 個月', '至少提前 6 個月'],
+    answer: 2,
+    knowledge: '葉酸（維生素B9）對胎兒神經管發育極為重要。建議女性在計畫懷孕前至少 3 個月（即孕前 12 週）開始每日補充 400–600 μg 葉酸，可有效降低神經管缺陷（如脊柱裂）的風險達 70%。'
+  },
+  {
+    id: 2, category: '🌿 營養與葉酸',
+    text: '每日建議補充的葉酸基礎劑量為多少微克（μg）？',
+    options: ['100 μg', '200 μg', '400 μg', '1000 μg'],
+    answer: 2,
+    knowledge: '一般健康女性孕前每日補充 400 μg 葉酸即可達到預防效果。有神經管缺陷家族史或曾生過相關缺陷嬰兒的高風險女性，則需在醫師指示下補充較高劑量（4000 μg/天）。'
+  },
+  {
+    id: 3, category: '🌿 營養與葉酸',
+    text: '下列哪種食物葉酸含量最豐富？',
+    options: ['白米飯', '深綠色蔬菜（如菠菜）', '牛肉', '牛奶'],
+    answer: 1,
+    knowledge: '深綠色蔬菜（如菠菜、蘆筍、花椰菜）、豆類、全穀類和強化穀物是葉酸的主要食物來源。由於天然食物中的葉酸吸收率較低，建議同時搭配補充劑以確保足量攝取。'
+  },
+  {
+    id: 4, category: '🌿 營養與葉酸',
+    text: '懷孕期間鐵質不足最可能導致下列哪項問題？',
+    options: ['妊娠糖尿病', '缺鐵性貧血影響胎兒氧氣供應', '甲狀腺亢進', '妊娠高血壓'],
+    answer: 1,
+    knowledge: '孕期鐵質需求大增（每日約27mg），缺鐵會造成母體貧血，影響胎盤供氧，可能導致胎兒生長遲緩與早產。建議孕前即評估血紅素與鐵蛋白數值，必要時在醫師指示下補充鐵劑。'
+  },
+  // === 傳染病與疫苗 ===
+  {
+    id: 5, category: '💉 傳染病與疫苗',
+    text: '下列哪項疾病篩檢是台灣孕前健康檢查的建議項目？',
+    options: ['天花', '德國麻疹（風疹）', '黑死病', '霍亂'],
+    answer: 1,
+    knowledge: '德國麻疹（Rubella）病毒若在懷孕初期（前3個月）感染孕婦，胎兒可能發生先天性德國麻疹症候群，導致先天性心臟病、白內障、耳聾等嚴重缺陷。建議孕前確認抗體效價，不足者接種麻疹腮腺炎德國麻疹（MMR）混合疫苗。'
+  },
+  {
+    id: 6, category: '💉 傳染病與疫苗',
+    text: '接種 MMR（麻疹腮腺炎德國麻疹）疫苗後，需間隔多久才能計畫懷孕？',
+    options: ['可立即懷孕', '至少間隔 1 週', '至少間隔 1 個月', '至少間隔 1 年'],
+    answer: 2,
+    knowledge: 'MMR 為活性減毒疫苗，接種後至少需等待 1 個月（28天）再計畫懷孕，以避免疫苗病毒株對胎兒造成理論上的風險。懷孕期間禁止接種 MMR 疫苗。'
+  },
+  {
+    id: 7, category: '💉 傳染病與疫苗',
+    text: '下列關於孕前 B 型肝炎篩檢的敘述，何者正確？',
+    options: ['孕婦若為帶原者無需採取任何措施', 'B肝帶原孕婦所生新生兒需在出生後24小時內注射疫苗與免疫球蛋白', 'B 型肝炎無法母嬰垂直傳染', 'B 型肝炎篩檢只需男方接受'],
+    answer: 1,
+    knowledge: 'B 型肝炎可透過母嬰垂直傳染，B肝帶原孕婦所生新生兒須在出生後24小時內施打B肝疫苗與B肝免疫球蛋白（HBIG），可有效阻斷90%以上的垂直傳染。孕前確認自身B肝抗體狀態，若抗體不足可在孕前完成三劑疫苗。'
+  },
+  {
+    id: 8, category: '💉 傳染病與疫苗',
+    text: '弓形蟲（Toxoplasma）感染對孕婦的主要危險源是？',
+    options: ['飲用自來水', '接觸貓咪糞便或生食未熟肉類', '游泳池游泳', '蚊蟲叮咬'],
+    answer: 1,
+    knowledge: '弓形蟲感染主要來自接觸受污染的貓咪糞便（清理貓砂時）或食用未熟透的肉類。孕期初次感染可能導致胎兒先天性弓形蟲症，造成腦部鈣化、視網膜炎、智能障礙等。孕前建議進行弓形蟲抗體篩檢，孕期避免清理貓砂，肉類須煮熟食用。'
+  },
+  {
+    id: 9, category: '💉 傳染病與疫苗',
+    text: '懷孕期間接種哪種疫苗最為安全且建議施打？',
+    options: ['MMR 活性減毒疫苗', '水痘活性減毒疫苗', '流感不活化疫苗', '狂犬病疫苗'],
+    answer: 2,
+    knowledge: '不活化流感疫苗在懷孕任何階段均可安全接種，可保護孕婦及新生兒（新生兒在6個月大前無法自行接種流感疫苗）。孕婦感染流感後重症風險較高，接種流感疫苗可顯著降低住院率與早產率。'
+  },
+  // === 遺傳與生育諮詢 ===
+  {
+    id: 10, category: '🧬 遺傳與生育諮詢',
+    text: '下列哪種狀況建議進行孕前遺傳諮詢？',
+    options: ['夫妻雙方均無家族遺傳病史', '曾生育染色體異常或先天缺陷兒', '年齡低於30歲的健康夫妻', '以上皆不需要'],
+    answer: 1,
+    knowledge: '曾生育染色體異常（如唐氏症）、先天性代謝異常或結構缺陷嬰兒的夫妻，強烈建議孕前進行遺傳諮詢。此外，高齡（女性35歲以上）、家族遺傳病史、近親婚姻或多次流產者也應尋求遺傳諮詢師評估。'
+  },
+  {
+    id: 11, category: '🧬 遺傳與生育諮詢',
+    text: '地中海型貧血（海洋性貧血）的遺傳方式為何？',
+    options: ['X染色體連鎖顯性遺傳', '體染色體隱性遺傳', '體染色體顯性遺傳', '線粒體遺傳'],
+    answer: 1,
+    knowledge: '地中海型貧血為體染色體隱性遺傳疾病。若夫妻雙方均為帶因者（alpha或beta型），每次懷孕有25%機率生出重型患者、50%機率為帶因者、25%機率正常。台灣是高盛行率地區，建議夫妻雙方孕前進行地貧篩檢（血液常規+基因檢測）。'
+  },
+  {
+    id: 12, category: '🧬 遺傳與生育諮詢',
+    text: '高齡孕婦（35歲以上）子女發生唐氏症的風險與年輕孕婦相比如何？',
+    options: ['風險相同', '風險較低', '風險顯著升高', '風險與父親年齡有關，與母親無關'],
+    answer: 2,
+    knowledge: '唐氏症（三染色體21號）風險隨母親年齡增長而顯著增加。20歲孕婦約1/1500，35歲約1/350，40歲約1/100，45歲則升至約1/30。建議高齡孕婦接受非侵入性產前基因檢測（NIPT）或羊膜穿刺術等進階篩檢。'
+  },
+  // === 生活與環境風險 ===
+  {
+    id: 13, category: '🏃 生活與環境風險',
+    text: '備孕期間女性應避免的行為，下列何者最正確？',
+    options: ['每週適度有氧運動', '戒菸、戒酒、避免二手菸', '維持正常睡眠作息', '補充孕前維生素'],
+    answer: 1,
+    knowledge: '菸草中的尼古丁和一氧化碳會降低卵巢功能、影響卵子品質；酒精則無安全劑量，可能導致胎兒酒精症候群。備孕期間應完全戒菸戒酒，並避免暴露於二手菸環境。同時避免接觸有機溶劑、殺蟲劑等化學物質。'
+  },
+  {
+    id: 14, category: '🏃 生活與環境風險',
+    text: '備孕期間維持健康的 BMI（身體質量指數）的原因為何？',
+    options: ['超重或過輕都不影響懷孕結果', '過重增加排卵障礙和妊娠併發症風險，過輕影響月經週期', '只有過輕才影響生育', '只有過重才影響生育'],
+    answer: 1,
+    knowledge: 'BMI 過高（≥27）可能導致多囊卵巢症候群加重、排卵功能障礙、妊娠糖尿病及高血壓風險上升；BMI 過低（<18.5）則可能導致月經不規則、排卵障礙和胎兒生長不良。建議將 BMI 維持在 18.5–24.9 之間為宜。'
+  },
+  {
+    id: 15, category: '🏃 生活與環境風險',
+    text: '孕前女性應特別注意哪種維生素過量攝取的問題？',
+    options: ['維生素 C', '維生素 A（視黃醇）', '維生素 B12', '維生素 D'],
+    answer: 1,
+    knowledge: '維生素A（視黃醇形式，非β-胡蘿蔔素）過量（每日超過3000 μg/10000 IU）具有致畸胎性，可能導致胎兒顱面異常、心臟和神經系統缺陷。孕前及孕初期應避免使用含高劑量維生素A的補充劑或視黃醇形式的護膚品（如A醇乳液）。'
+  },
+  {
+    id: 16, category: '🏃 生活與環境風險',
+    text: '男性精子健康的最佳保護措施包括哪些？',
+    options: ['每天泡熱水澡超過30分鐘以促進血液循環', '戒菸戒酒、避免高溫環境、規律運動、維持健康體重', '穿著緊身褲有助於精子集中', '長時間禁慾有助於增加精子活力'],
+    answer: 1,
+    knowledge: '精子對高溫極敏感（睾丸溫度需低於體溫1-2°C），應避免長時間泡熱水澡、蒸氣浴和使用筆記型電腦放腿上。此外，菸草中的化學物質會直接損傷精子DNA；酒精降低睾固酮水平；肥胖也與精子品質下降有關。精子生成週期約74天，改善生活型態後需2-3個月才能見到效果。'
+  },
+  {
+    id: 17, category: '🌿 營養與葉酸',
+    text: '下列哪種Omega-3脂肪酸對胎兒腦部發育最為重要？',
+    options: ['ALA（次亞麻油酸）', 'EPA（二十碳五烯酸）', 'DHA（二十二碳六烯酸）', 'GLA（γ-亞麻油酸）'],
+    answer: 2,
+    knowledge: 'DHA（二十二碳六烯酸）是胎兒腦部和視網膜發育的關鍵脂肪酸，佔腦部脂肪酸組成的約25%。建議孕前及孕期每日攝取200-300mg DHA，可透過食用富脂魚類（如鮭魚、鯖魚，每週2-3份）或藻油DHA補充劑達到目標。'
+  },
+  {
+    id: 18, category: '💉 傳染病與疫苗',
+    text: '人類乳突病毒（HPV）疫苗在孕前接種的意義為何？',
+    options: ['可預防子宮頸癌相關風險，建議孕前完成接種', '懷孕中亦可安全接種', '只有性活躍者需要接種', 'HPV疫苗與孕前健康無關'],
+    answer: 0,
+    knowledge: 'HPV疫苗可預防高風險型HPV（第16、18型）引起的子宮頸癌前病變和子宮頸癌。建議在性活躍前或孕前完成接種（9-26歲最佳，26-45歲可諮詢醫師）。孕期暫停接種，分娩後可繼續未完成的劑次。孕前完成子宮頸抹片檢查也很重要。'
+  },
+  {
+    id: 19, category: '🧬 遺傳與生育諮詢',
+    text: '夫妻雙方均為蠶豆症（G6PD缺乏症）帶因者，其後代患病的機率為？',
+    options: ['100%', '75%', '50%', '25%'],
+    answer: 2,
+    knowledge: '蠶豆症（G6PD缺乏症）為X染色體連鎖隱性遺傳，男性只要X染色體帶有突變基因即患病，女性需兩條X染色體均突變才表現症狀。若母親為帶因者、父親正常，兒子50%患病、女兒50%為帶因者。孕前進行G6PD篩檢並了解遺傳諮詢可幫助家庭做好準備。'
+  },
+  {
+    id: 20, category: '🏃 生活與環境風險',
+    text: '備孕期間若需治療慢性病（如高血壓、癲癇），應如何處理？',
+    options: ['自行停藥以保護胎兒', '繼續原本用藥無需調整', '事前諮詢醫師，評估是否需調整至孕期較安全的替代藥物', '等確認懷孕後再處理'],
+    answer: 2,
+    knowledge: '許多慢性病用藥（如ACE抑制劑、ARB類降壓藥、丙戊酸鈉類抗癲癇藥、甲氨蝶呤等）對胎兒具有已知風險。應在計畫懷孕前3-6個月與主治醫師和婦產科醫師會診，評估調整至妊娠安全等級較高的替代藥物，切勿自行停藥以免原有疾病惡化。'
+  }
+];
+
+const TOTAL_QUESTIONS = 10;
+const TIME_PER_Q = 15; // seconds
+const BASE_SCORE = 100;
+const TIME_BONUS_PER_SEC = 8;
+const COMBO_BONUS = [0, 0, 20, 30, 40, 50]; // extra pts per consecutive correct (index = combo count)
+
+const BADGES = [
+  { min: 0,    label: '🌱 備孕新手', emoji: '🌱' },
+  { min: 300,  label: '📚 健檢學習者', emoji: '📚' },
+  { min: 600,  label: '💪 備孕達人', emoji: '💪' },
+  { min: 900,  label: '🌟 孕健小達人', emoji: '🌟' },
+  { min: 1100, label: '🏆 孕前健檢專家', emoji: '🏆' },
+  { min: 1300, label: '👑 健康備孕王者', emoji: '👑' },
+];
+
+// ========================================
+// 2. AUDIO ENGINE (Web Audio API)
+// ========================================
+let audioCtx = null;
+let soundEnabled = true;
+
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function playTone(freq, type, duration, vol = 0.3) {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    gain.gain.setValueAtTime(vol, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    osc.start(ctx.currentTime); osc.stop(ctx.currentTime + duration);
+  } catch(e) {}
+}
+
+const SFX = {
+  correct: () => { playTone(523, 'sine', 0.15, 0.4); setTimeout(()=>playTone(659,'sine',0.2,0.4), 100); setTimeout(()=>playTone(784,'sine',0.3,0.4),200); },
+  wrong:   () => { playTone(220,'square',0.3,0.4); setTimeout(()=>playTone(185,'square',0.3,0.3),150); },
+  timeout: () => { playTone(300,'sawtooth',0.5,0.5); },
+  click:   () => { playTone(880,'sine',0.07,0.2); },
+  start:   () => { [523,659,784,1047].forEach((f,i)=>setTimeout(()=>playTone(f,'sine',0.15,0.3),i*80)); },
+  combo:   () => { [784,988,1175,1397].forEach((f,i)=>setTimeout(()=>playTone(f,'sine',0.12,0.35),i*60)); },
+};
+
+// ========================================
+// 3. LOCAL STORAGE
+// ========================================
+const LS_KEY = 'prenatal_quiz_v1';
+
+function loadStorage() {
+  try {
+    const d = localStorage.getItem(LS_KEY);
+    return d ? JSON.parse(d) : { bestScore: 0, bestRate: 0, soundEnabled: true };
+  } catch(e) { return { bestScore: 0, bestRate: 0, soundEnabled: true }; }
+}
+
+function saveStorage(data) {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch(e) {}
+}
+
+// ========================================
+// 4. GAME STATE
+// ========================================
+const STATE = { TITLE: 'TITLE', PLAYING: 'PLAYING', PAUSED: 'PAUSED', FEEDBACK: 'FEEDBACK', RESULT: 'RESULT' };
+
+let gameState = STATE.TITLE;
+let questions = [];
+let qIndex = 0;
+let score = 0;
+let combo = 0;
+let maxCombo = 0;
+let correctCount = 0;
+let answeredCorrect = []; // per question result
+let timerInterval = null;
+let timeLeft = TIME_PER_Q;
+let pauseStart = 0;
+let storage = loadStorage();
+
+// ========================================
+// 5. DOM HELPERS
+// ========================================
+const $ = id => document.getElementById(id);
+
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $(`screen-${name}`).classList.add('active');
+}
+
+// ========================================
+// 6. BACKGROUND PARTICLES
+// ========================================
+(function initParticles() {
+  const canvas = $('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const COLORS = ['rgba(168,85,247,', 'rgba(244,114,182,', 'rgba(45,212,191,', 'rgba(251,191,36,'];
+
+  for (let i = 0; i < 60; i++) {
+    particles.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 2 + 0.5,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      alpha: Math.random() * 0.5 + 0.1,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      pulse: Math.random() * Math.PI * 2
+    });
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+    const t = Date.now() / 1000;
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      p.pulse += 0.02;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      const a = p.alpha * (0.6 + 0.4 * Math.sin(p.pulse));
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color + a + ')';
+      ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+// ========================================
+// 7. TITLE SCREEN
+// ========================================
+function initTitle() {
+  gameState = STATE.TITLE;
+  $('best-score-display').textContent = storage.bestScore;
+  showScreen('title');
+}
+
+// ========================================
+// 8. GAME START
+// ========================================
+function startGame() {
+  SFX.start();
+  // Shuffle and pick TOTAL_QUESTIONS
+  const shuffled = [...QUESTION_BANK].sort(() => Math.random() - 0.5);
+  questions = shuffled.slice(0, TOTAL_QUESTIONS);
+
+  qIndex = 0; score = 0; combo = 0; maxCombo = 0;
+  correctCount = 0; answeredCorrect = new Array(TOTAL_QUESTIONS).fill(null);
+
+  buildProgressDots();
+  gameState = STATE.PLAYING;
+  showScreen('play');
+  loadQuestion();
+}
+
+// ========================================
+// 9. PROGRESS DOTS
+// ========================================
+function buildProgressDots() {
+  const container = $('progress-dots');
+  container.innerHTML = '';
+  for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot';
+    dot.id = `dot-${i}`;
+    container.appendChild(dot);
+  }
+  updateDots();
+}
+
+function updateDots() {
+  for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+    const dot = $(`dot-${i}`);
+    dot.className = 'dot';
+    if (i < qIndex) {
+      dot.classList.add(answeredCorrect[i] ? 'done' : 'wrong');
+    } else if (i === qIndex) {
+      dot.classList.add('current');
+    }
+  }
+}
+
+// ========================================
+// 10. LOAD QUESTION
+// ========================================
+function loadQuestion() {
+  if (qIndex >= TOTAL_QUESTIONS) { showResult(); return; }
+  updateDots();
+
+  const q = questions[qIndex];
+  // Shuffle options
+  const indices = [0, 1, 2, 3];
+  indices.sort(() => Math.random() - 0.5);
+  const shuffledOptions = indices.map(i => q.options[i]);
+  const correctShuffledIndex = indices.indexOf(q.answer);
+
+  // Render HUD
+  $('hud-q').textContent = `${qIndex + 1}/${TOTAL_QUESTIONS}`;
+  $('hud-score').textContent = score;
+  $('hud-combo').textContent = `x${combo}`;
+
+  // Render question
+  $('q-category').textContent = q.category;
+  $('q-text').textContent = q.text;
+
+  // Render options
+  const grid = $('options-grid');
+  grid.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
+  shuffledOptions.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.id = `opt-${i}`;
+    btn.innerHTML = `<span class="opt-label">${labels[i]}</span><span>${opt}</span>`;
+    btn.dataset.index = i;
+    btn.dataset.correct = i === correctShuffledIndex ? '1' : '0';
+    btn.dataset.correctIndex = correctShuffledIndex;
+    btn.addEventListener('click', () => onAnswer(btn, q, correctShuffledIndex));
+    grid.appendChild(btn);
+  });
+
+  // Start timer
+  startTimer(q, correctShuffledIndex);
+}
+
+// ========================================
+// 11. TIMER
+// ========================================
+function startTimer(q, correctIndex) {
+  timeLeft = TIME_PER_Q;
+  renderTimer();
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (gameState !== STATE.PLAYING) return;
+    timeLeft -= 0.1;
+    if (timeLeft <= 0) {
+      timeLeft = 0; renderTimer();
+      clearInterval(timerInterval);
+      onTimeout(q, correctIndex);
+    } else {
+      renderTimer();
+    }
+  }, 100);
+}
+
+function renderTimer() {
+  const pct = (timeLeft / TIME_PER_Q) * 100;
+  const bar = $('timer-bar');
+  bar.style.width = pct + '%';
+  bar.className = 'timer-bar' + (timeLeft <= 5 ? ' danger' : '');
+  $('timer-sec').textContent = Math.ceil(timeLeft);
+}
+
+function stopTimer() { clearInterval(timerInterval); }
+
+// ========================================
+// 12. ANSWER HANDLING
+// ========================================
+function onAnswer(btn, q, correctIndex) {
+  if (gameState !== STATE.PLAYING) return;
+  SFX.click();
+  stopTimer();
+  disableOptions();
+
+  const isCorrect = btn.dataset.correct === '1';
+
+  // Mark correct/wrong visually
+  document.querySelectorAll('.opt-btn').forEach(b => {
+    if (parseInt(b.dataset.index) === correctIndex) b.classList.add('correct');
+  });
+  if (!isCorrect) btn.classList.add('wrong');
+
+  processAnswer(isCorrect, q, Math.max(0, timeLeft));
+}
+
+function onTimeout(q, correctIndex) {
+  SFX.timeout();
+  disableOptions();
+  document.querySelectorAll('.opt-btn').forEach(b => {
+    if (parseInt(b.dataset.index) === correctIndex) b.classList.add('correct');
+  });
+  processAnswer(false, q, 0, true);
+}
+
+function disableOptions() {
+  document.querySelectorAll('.opt-btn').forEach(b => { b.disabled = true; });
+}
+
+function processAnswer(isCorrect, q, remainingTime, isTimeout = false) {
+  answeredCorrect[qIndex] = isCorrect;
+
+  let gained = 0;
+  if (isCorrect) {
+    SFX.correct();
+    correctCount++;
+    combo++;
+    if (combo > maxCombo) maxCombo = combo;
+    const comboBonus = COMBO_BONUS[Math.min(combo, COMBO_BONUS.length - 1)];
+    gained = BASE_SCORE + Math.round(remainingTime * TIME_BONUS_PER_SEC) + comboBonus;
+    score += gained;
+    if (combo >= 3) SFX.combo();
+    spawnSparkles();
+  } else {
+    if (!isTimeout) SFX.wrong();
+    combo = 0;
+  }
+
+  // Show feedback
+  gameState = STATE.FEEDBACK;
+  showFeedback(isCorrect, isTimeout, gained, q);
+}
+
+// ========================================
+// 13. FEEDBACK SCREEN
+// ========================================
+function showFeedback(isCorrect, isTimeout, gained, q) {
+  if (isCorrect) {
+    $('fb-icon').textContent = '✅';
+    $('fb-title').textContent = '答對了！';
+    $('fb-title').style.color = 'var(--clr-green)';
+    $('fb-score-gain').textContent = `+${gained} 分`;
+    $('fb-score-gain').className = 'fb-score-gain plus';
+  } else if (isTimeout) {
+    $('fb-icon').textContent = '⏰';
+    $('fb-title').textContent = '時間到！';
+    $('fb-title').style.color = 'var(--clr-red)';
+    $('fb-score-gain').textContent = '+0 分';
+    $('fb-score-gain').className = 'fb-score-gain zero';
+  } else {
+    $('fb-icon').textContent = '❌';
+    $('fb-title').textContent = '答錯了！';
+    $('fb-title').style.color = 'var(--clr-red)';
+    $('fb-score-gain').textContent = '+0 分';
+    $('fb-score-gain').className = 'fb-score-gain zero';
+  }
+
+  // Combo banner
+  const comboBanner = $('combo-banner');
+  if (isCorrect && combo >= 3) {
+    comboBanner.classList.add('show');
+    $('combo-text').textContent = `連續 ${combo} 題答對！`;
+  } else {
+    comboBanner.classList.remove('show');
+  }
+
+  $('knowledge-text').textContent = q.knowledge;
+
+  // Update next button
+  const nextBtn = $('next-btn');
+  if (qIndex + 1 >= TOTAL_QUESTIONS) {
+    nextBtn.textContent = '📊 查看結果';
+  } else {
+    nextBtn.textContent = '下一題 →';
+  }
+
+  showScreen('feedback');
+}
+
+// ========================================
+// 14. NEXT QUESTION
+// ========================================
+function nextQuestion() {
+  SFX.click();
+  qIndex++;
+  if (qIndex >= TOTAL_QUESTIONS) {
+    showResult();
+  } else {
+    gameState = STATE.PLAYING;
+    showScreen('play');
+    loadQuestion();
+  }
+}
+
+// ========================================
+// 15. RESULT SCREEN
+// ========================================
+function showResult() {
+  gameState = STATE.RESULT;
+  const rate = Math.round((correctCount / TOTAL_QUESTIONS) * 100);
+  const isNewRecord = score > storage.bestScore;
+
+  if (isNewRecord) {
+    storage.bestScore = score;
+    storage.bestRate = rate;
+    saveStorage(storage);
+    $('new-record').classList.add('show');
+  } else {
+    $('new-record').classList.remove('show');
+  }
+
+  $('res-score').textContent   = score;
+  $('res-rate').textContent    = rate + '%';
+  $('res-combo').textContent   = maxCombo;
+  $('res-correct').textContent = `${correctCount}/${TOTAL_QUESTIONS}`;
+
+  // Badge
+  let badge = BADGES[0];
+  for (const b of BADGES) { if (score >= b.min) badge = b; }
+  $('result-badge').textContent = badge.label;
+
+  showScreen('result');
+  if (isNewRecord) SFX.combo();
+}
+
+// ========================================
+// 16. PAUSE / RESUME
+// ========================================
+function pauseGame() {
+  if (gameState !== STATE.PLAYING) return;
+  gameState = STATE.PAUSED;
+  pauseStart = Date.now();
+  stopTimer();
+  $('pause-overlay').classList.add('active');
+  SFX.click();
+}
+
+function resumeGame() {
+  if (gameState !== STATE.PAUSED) return;
+  gameState = STATE.PLAYING;
+  const elapsed = (Date.now() - pauseStart) / 1000;
+  timeLeft = Math.max(0, timeLeft - elapsed);
+  $('pause-overlay').classList.remove('active');
+
+  const q = questions[qIndex];
+  // Recalculate shuffled correct index from current DOM
+  const optBtns = document.querySelectorAll('.opt-btn');
+  let correctIndex = 0;
+  optBtns.forEach(b => { if (b.dataset.correct === '1') correctIndex = parseInt(b.dataset.index); });
+  startTimer(q, correctIndex);
+  SFX.click();
+}
+
+// ========================================
+// 17. SPARKLES
+// ========================================
+function spawnSparkles() {
+  const emojis = ['✨','⭐','🌟','💫','🎉'];
+  for (let i = 0; i < 8; i++) {
+    const el = document.createElement('div');
+    el.className = 'sparkle';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.cssText = `
+      left:${20 + Math.random()*60}vw;
+      top:${20 + Math.random()*40}vh;
+      font-size:${1 + Math.random()*1.5}rem;
+      --tx:${(Math.random()-0.5)*100}px;
+      --ty:${-(50+Math.random()*80)}px;
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 900);
+  }
+}
+
+// ========================================
+// 18. FACEBOOK SHARE
+// ========================================
+function shareFacebook() {
+  SFX.click();
+  const rate = Math.round((correctCount / TOTAL_QUESTIONS) * 100);
+  let badge = BADGES[0];
+  for (const b of BADGES) { if (score >= b.min) badge = b; }
+
+  const url = encodeURIComponent(window.location.href);
+  const text = encodeURIComponent(
+    `我在《孕前健檢大挑戰》得了 ${score} 分，答對率 ${rate}%！\n` +
+    `稱號：${badge.label}\n` +
+    `你也來挑戰看看吧！🌸`
+  );
+  window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${text}`, '_blank', 'width=600,height=400');
+}
+
+// ========================================
+// 19. SOUND TOGGLE
+// ========================================
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  storage.soundEnabled = soundEnabled;
+  saveStorage(storage);
+  $('sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
+  if (soundEnabled) SFX.click();
+}
+
+// ========================================
+// 20. EVENT LISTENERS
+// ========================================
+$('start-btn').addEventListener('click', () => { SFX.click(); startGame(); });
+$('pause-btn').addEventListener('click', pauseGame);
+$('resume-btn').addEventListener('click', resumeGame);
+$('next-btn').addEventListener('click', nextQuestion);
+$('replay-btn').addEventListener('click', () => { SFX.click(); startGame(); });
+$('home-btn').addEventListener('click', () => { SFX.click(); initTitle(); });
+$('share-fb-btn').addEventListener('click', shareFacebook);
+$('sound-btn').addEventListener('click', toggleSound);
+
+// Spacebar pause
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space') {
+    e.preventDefault();
+    // Remove focus from any button to avoid accidental re-trigger
+    if (document.activeElement) document.activeElement.blur();
+    if (gameState === STATE.PLAYING) pauseGame();
+    else if (gameState === STATE.PAUSED) resumeGame();
+  }
+});
+
+// Prevent spacebar scroll on buttons
+document.addEventListener('keyup', e => {
+  if (e.code === 'Space') e.preventDefault();
+});
+
+// ========================================
+// 21. INIT
+// ========================================
+soundEnabled = storage.soundEnabled !== false;
+$('sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
+initTitle();
+</script>
+</body>
+</html>
